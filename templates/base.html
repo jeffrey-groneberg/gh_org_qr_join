@@ -159,7 +159,7 @@
       .who strong { color: var(--ink); }
 
       /* ---- Message bars (Fluent) --------------------------------------- */
-      .alert, .notice, .warn {
+      .alert, .notice, .warn, .urgent {
         border-radius: 6px;
         padding: 11px 14px;
         font-size: 0.88rem;
@@ -171,6 +171,27 @@
       .notice { background: var(--success-bg); color: var(--success); border-color: #bfe5bd; }
       .warn { background: var(--warn-bg); color: var(--warn-ink); border-color: #f2e3a3; }
       .notice code { color: var(--success); background: #cdeccb; }
+
+      /* Urgent: the one step a participant must not miss. On arrival it blinks
+         5 times in 4 s (1.25 flashes/s), then holds solid red: within WCAG 2.3.1
+         (max 3 flashes/s) and 2.2.2 (automatic blinking stops within 5 s). */
+      .urgent {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.92rem;
+        color: #fff;
+        background: var(--danger);
+        border-color: var(--danger);
+        animation: urgent-flash 0.8s cubic-bezier(0.16, 1, 0.3, 1) 5;
+      }
+      .urgent svg { flex: none; width: 22px; height: 22px; margin-top: 1px; fill: currentColor; }
+      .urgent-title { display: block; font-size: 1rem; font-weight: 700; margin-bottom: 2px; }
+      .urgent ::selection { color: var(--danger); background: #fff; }
+      @keyframes urgent-flash {
+        0%, 40%, 100% { color: #fff; background-color: var(--danger); }
+        50%, 90% { color: var(--danger); background-color: var(--danger-bg); }
+      }
 
       .check-banner { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
       .check-banner form { margin: 0; }
@@ -433,6 +454,8 @@
 
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; }
+        /* No blinking: the urgent bar is solid red from first paint. */
+        .urgent { animation: none; }
       }
     </style>
   </head>
