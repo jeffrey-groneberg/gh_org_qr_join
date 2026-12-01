@@ -37,7 +37,14 @@
           <strong>{{ org.name }}</strong>. Accept it to finish joining — there's
           also an email from GitHub.
         </p>
-        {% if copilot %}<p class="hint">GitHub Copilot access is included — it activates once you accept.</p>{% endif %}
+        {% if copilot %}
+          <p class="hint">GitHub Copilot access is included — it activates once you accept.</p>
+        {% else %}
+          <div class="warn" role="note">
+            On GitHub's invitation page, select the <strong>GitHub Copilot</strong>
+            checkbox before you click <strong>Join</strong>. That requests your Copilot seat.
+          </div>
+        {% endif %}
         <a class="btn" href="{{ accept_url }}" target="_blank" rel="noopener">
           Accept invitation
         </a>

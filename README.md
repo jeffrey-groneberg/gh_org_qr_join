@@ -40,7 +40,9 @@ step-by-step detail is below.
    best-effort assigns the invitee a **Copilot** seat (skipped if the org has no
    Copilot plan/seats).
 5. They accept the invitation on GitHub to finish joining (any assigned Copilot
-   seat activates on acceptance).
+   seat activates on acceptance). If no seat could be assigned, the join page
+   reminds them to select the **GitHub Copilot** checkbox on GitHub's invitation
+   page, which requests a seat from the org owners.
 
 ### Three credentials, each at minimum privilege
 
@@ -175,6 +177,10 @@ Copy the numeric **App ID** → `github_app_id`.
 > plan (or no free seats), the invitation still succeeds and the seat is skipped.
 > Assigning a seat needs the org to have granted the *GitHub Copilot Business*
 > permission; if you add it after first install, org owners must approve it.
+> The org must also let the app assign seats: in org **Settings → Copilot →
+> Access**, allow seat assignment, choose **Selected members**, and set the
+> public-code-suggestions policy. Otherwise GitHub rejects every seat with
+> HTTP 422 and participants only see the checkbox reminder.
 
 ### After the apply: finish deploying
 
